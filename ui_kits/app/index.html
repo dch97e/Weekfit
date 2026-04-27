@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>WeekFit · App UI Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  body { margin: 0; min-height: 100vh; background: #F5F6F8; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .nav button { background: #fff; border: 1px solid #DFE2E6; border-radius: 999px; padding: 8px 14px; font: 600 13px Inter, sans-serif; color: #2A2D33; cursor: pointer; }
+  .nav button.active { background: #0E1014; color: #fff; border-color: #0E1014; }
+  .device-wrap { position: relative; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="OnboardingScreen.jsx"></script>
+  <script type="text/babel" src="WeekPlanScreen.jsx"></script>
+  <script type="text/babel" src="SessionDetailScreen.jsx"></script>
+  <script type="text/babel" src="FeedbackScreen.jsx"></script>
+  <script type="text/babel" src="LoadingScreen.jsx"></script>
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [screen, setScreen] = useState('plan');
+      const [tab, setTab] = useState('plan');
+
+      let content;
+      switch (screen) {
+        case 'onboarding':
+          content = <OnboardingScreen onFinish={() => setScreen('loading')} />; break;
+        case 'loading':
+          content = <LoadingScreen onDone={() => setScreen('plan')} />; break;
+        case 'plan':
+          content = <WeekPlanScreen onOpenSession={() => setScreen('session')} activeTab={tab} onTabChange={setTab} />; break;
+        case 'session':
+          content = <SessionDetailScreen onBack={() => setScreen('plan')} onStart={() => setScreen('feedback')} />; break;
+        case 'feedback':
+          content = <FeedbackScreen onSubmit={() => setScreen('plan')} onBack={() => setScreen('session')} />; break;
+        default:
+          content = <WeekPlanScreen onOpenSession={() => setScreen('session')} activeTab={tab} onTabChange={setTab} />;
+      }
+
+      return (
+        <div className="stage">
+          <div className="nav">
+            {['onboarding','loading','plan','session','feedback'].map(s =>
+              <button key={s} className={screen === s ? 'active' : ''} onClick={() => setScreen(s)}>{s}</button>
+            )}
+          </div>
+          <IOSDevice width={390} height={844}>
+            <div style={{ height: '100%', paddingTop: 60 }}>{content}</div>
+          </IOSDevice>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
