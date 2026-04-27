@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  
+  <circle cx="120" cy="100" r="90" fill="#F4FFE0"></circle>
+  
+  <path d="M120 60 Q105 80 100 110 Q98 130 110 145 L130 145 Q142 130 140 110 Q135 80 120 60 Z" fill="#0E1014"></path>
+  
+  <circle cx="120" cy="55" r="14" fill="#0E1014"></circle>
+  
+  <path d="M105 85 Q85 70 80 50 Q78 42 84 40 Q90 38 92 46 Q96 60 110 75" stroke="#0E1014" stroke-width="8" stroke-linecap="round" fill="none"></path>
+  <path d="M135 85 Q155 70 160 50 Q162 42 156 40 Q150 38 148 46 Q144 60 130 75" stroke="#0E1014" stroke-width="8" stroke-linecap="round" fill="none"></path>
+  
+  <circle cx="160" cy="50" r="6" fill="#B8FF3C"></circle>
+  <circle cx="80" cy="50" r="6" fill="#FF6B35"></circle>
+  
+  <line x1="60" y1="160" x2="180" y2="160" stroke="#0E1014" stroke-width="3" stroke-linecap="round"></line>
+</svg>

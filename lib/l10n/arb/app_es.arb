@@ -1,0 +1,182 @@
+{
+  "@@locale": "es",
+  "appName": "WeekFit",
+
+  "welcomeTitle": "Tu semana empieza aquí",
+  "welcomeSubtitle": "Planes de entrenamiento personalizados con IA. Sin complicaciones.",
+  "welcomeGetStarted": "Empezar",
+  "welcomeAlreadyHaveAccount": "Ya tengo cuenta",
+
+  "registerTitle": "Crear cuenta",
+  "registerName": "Nombre",
+  "registerEmail": "Email",
+  "registerPassword": "Contraseña",
+  "registerButton": "Registrarme",
+  "registerHaveAccount": "¿Ya tienes cuenta?",
+  "registerLogin": "Inicia sesión",
+
+  "loginTitle": "Iniciar sesión",
+  "loginEmail": "Email",
+  "loginPassword": "Contraseña",
+  "loginButton": "Entrar",
+  "loginNoAccount": "¿No tienes cuenta?",
+  "loginRegister": "Regístrate",
+  "loginForgotPassword": "¿Olvidaste tu contraseña?",
+
+  "onboardingStepOf": "{current} de {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "onboardingGoalTitle": "¿Cuál es tu objetivo?",
+  "onboardingGoalSub": "Esto nos ayuda a ajustar el plan.",
+  "onboardingGoalFit": "Ponerme en forma",
+  "onboardingGoalStrength": "Ganar fuerza",
+  "onboardingGoalWeight": "Perder peso",
+  "onboardingGoalEnergy": "Sentirme con más energía",
+
+  "onboardingDaysTitle": "¿Cuántos días por semana?",
+  "onboardingDaysSub": "Sé realista. Mejor pocos y constantes.",
+
+  "onboardingLevelTitle": "¿Cuál es tu nivel?",
+  "onboardingLevelSub": "Sin juicio. Empezamos donde estás.",
+  "onboardingLevelBeginner": "Estoy empezando",
+  "onboardingLevelIntermediate": "He entrenado antes",
+  "onboardingLevelAdvanced": "Entreno regularmente",
+
+  "onboardingEquipmentTitle": "¿Qué tienes a mano?",
+  "onboardingEquipmentSub": "Adaptamos los entrenos a tu equipo.",
+  "onboardingEquipmentBodyweight": "Solo mi cuerpo",
+  "onboardingEquipmentDumbbells": "Mancuernas o bandas",
+  "onboardingEquipmentGym": "Gimnasio completo",
+
+  "onboardingTimeTitle": "¿Cuánto tiempo por sesión?",
+  "onboardingTimeSub": "Puedes cambiarlo más adelante.",
+
+  "onboardingContinue": "Continuar",
+  "onboardingCreatePlan": "Crear mi plan",
+
+  "loadingTitle": "Preparando tu semana…",
+  "loadingMsg1": "Pequeños pasos, grandes cambios",
+  "loadingMsg2": "Lo importante es empezar",
+  "loadingMsg3": "Tu mejor versión, semana a semana",
+  "loadingMsg4": "Sin prisa, sin pausa",
+  "loadingMsg5": "Un día a la vez",
+
+  "homeTitle": "Tu semana",
+  "homeWeekLabel": "Semana {number}",
+  "@homeWeekLabel": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "homeProgressLabel": "{done} de {total} hechas",
+  "@homeProgressLabel": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "homeSessions": "Sesiones",
+  "homeAiNote": "La IA ajustará tu próxima semana según cómo te sientas.",
+
+  "tabPlan": "Plan",
+  "tabToday": "Hoy",
+  "tabProgress": "Progreso",
+  "tabYou": "Tú",
+
+  "sessionStart": "Empezar sesión",
+  "sessionExercises": "Ejercicios",
+  "sessionSets": "{sets} × {reps}",
+  "@sessionSets": {
+    "placeholders": {
+      "sets": { "type": "String" },
+      "reps": { "type": "String" }
+    }
+  },
+  "sessionRest": "descanso {time}",
+  "@sessionRest": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "sessionMinutes": "{minutes} min",
+  "@sessionMinutes": {
+    "placeholders": { "minutes": { "type": "int" } }
+  },
+
+  "sessionInProgressTitle": "En curso",
+  "sessionInProgressNext": "Siguiente",
+  "sessionInProgressFinish": "Terminar sesión",
+  "sessionInProgressRest": "Descanso",
+  "sessionInProgressExOf": "Ejercicio {current} de {total}",
+  "@sessionInProgressExOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "feedbackDone": "¡Hecho!",
+  "feedbackDuration": "{minutes} min · Buen trabajo",
+  "@feedbackDuration": {
+    "placeholders": { "minutes": { "type": "int" } }
+  },
+  "feedbackTitle": "¿Cómo te fue?",
+  "feedbackSub": "La IA usa esto para ajustar tu próxima semana.",
+  "feedbackEasy": "Fácil",
+  "feedbackEasySub": "Demasiado suave",
+  "feedbackRight": "En su punto",
+  "feedbackRightSub": "Perfecto",
+  "feedbackHard": "Demasiado",
+  "feedbackHardSub": "Subiste mucho",
+  "feedbackSubmit": "Guardar feedback",
+
+  "dayMon": "L",
+  "dayTue": "M",
+  "dayWed": "X",
+  "dayThu": "J",
+  "dayFri": "V",
+  "daySat": "S",
+  "daySun": "D",
+
+  "chipToday": "Hoy",
+
+  "todayTitle": "Hoy",
+  "todayReadyTitle": "Tu sesión de hoy",
+  "todayReadySubtitle": "¿Lista para empezar?",
+  "todayRestTitle": "Día de descanso",
+  "todayRestSubtitle": "Tu cuerpo se recupera. Mañana volvemos.",
+  "todayAllDoneTitle": "¡Todo hecho!",
+  "todayAllDoneSubtitle": "Has completado todas las sesiones de esta semana.",
+
+  "progressTitle": "Progreso",
+  "progressWeeklySummary": "Resumen semanal",
+  "progressCompleted": "{count} sesiones completadas",
+  "@progressCompleted": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressRemaining": "{count} sesiones pendientes",
+  "@progressRemaining": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressCalories": "{count} kcal estimadas",
+  "@progressCalories": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressMinutes": "{count} min entrenados",
+  "@progressMinutes": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressKeepGoing": "Sigue así, cada sesión cuenta.",
+
+  "profileTitle": "Perfil",
+  "profileLanguage": "Idioma",
+  "profileSpanish": "Español",
+  "profileEnglish": "English",
+  "profileLogout": "Cerrar sesión",
+  "profileVersion": "WeekFit v1.0",
+
+  "errorGeneric": "Algo no fue bien. Inténtalo otra vez.",
+  "validationRequired": "Campo obligatorio",
+  "validationEmail": "Email no válido",
+  "validationPasswordShort": "Mínimo 6 caracteres"
+}

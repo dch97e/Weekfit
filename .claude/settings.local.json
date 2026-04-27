@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter pub *)",
+      "Bash(flutter gen-l10n *)",
+      "Bash(flutter analyze *)",
+      "Bash(dart analyze *)",
+      "Bash(flutter test *)",
+      "Bash(python3 -c \"import cairosvg; print\\('cairosvg'\\)\")",
+      "Bash(pip3 install:*)",
+      "Bash(python3)",
+      "Bash(dart run:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
