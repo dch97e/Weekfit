@@ -14,17 +14,24 @@ class PrimaryButton extends StatelessWidget {
   final bool isLoading;
 
   @override
-  Widget build(BuildContext context) => ElevatedButton(
-        onPressed: isLoading ? null : onPressed,
-        child: isLoading
-            ? const SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: AppColors.textPrimary,
-                ),
-              )
-            : Text(label),
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        enabled: onPressed != null && !isLoading,
+        label: isLoading ? 'Cargando' : label,
+        liveRegion: isLoading,
+        excludeSemantics: true,
+        child: ElevatedButton(
+          onPressed: isLoading ? null : onPressed,
+          child: isLoading
+              ? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: AppColors.surface,
+                  ),
+                )
+              : Text(label),
+        ),
       );
 }

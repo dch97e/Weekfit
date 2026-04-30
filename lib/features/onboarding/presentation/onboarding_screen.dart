@@ -5,6 +5,7 @@ import 'package:fitai/features/onboarding/domain/entities/user_profile.dart';
 import 'package:fitai/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:fitai/features/onboarding/presentation/widgets/onboarding_option.dart';
 import 'package:fitai/features/onboarding/presentation/widgets/step_indicator.dart';
+import 'package:fitai/shared/widgets/app_text_field.dart';
 import 'package:fitai/shared/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -58,6 +59,7 @@ class OnboardingScreen extends HookConsumerWidget {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
+          tooltip: 'Atrás',
           onPressed: onBack,
         ),
       ),
@@ -115,7 +117,10 @@ class _StepLayout extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: AppTextStyles.headlineMedium),
+            Semantics(
+              header: true,
+              child: Text(title, style: AppTextStyles.headlineMedium),
+            ),
             if (subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
@@ -259,14 +264,13 @@ class _EquipamientoStep extends HookConsumerWidget {
             onTap: () => notifier.setEquipamiento(e),
           ),
         const SizedBox(height: 12),
-        Text('Limitaciones (opcional)', style: AppTextStyles.labelLarge),
-        const SizedBox(height: 6),
-        TextField(
+        AppTextField(
+          label: 'Limitaciones (opcional)',
+          hint: 'Lesiones, molestias, etc.',
           controller: limitacionesCtrl,
           maxLines: 3,
-          decoration: const InputDecoration(
-            hintText: 'Lesiones, molestias, etc.',
-          ),
+          minLines: 3,
+          textInputAction: TextInputAction.newline,
           onChanged: notifier.setLimitaciones,
         ),
       ],

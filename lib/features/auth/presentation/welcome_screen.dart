@@ -1,6 +1,7 @@
 import 'package:fitai/core/router/routes.dart';
 import 'package:fitai/core/theme/app_colors.dart';
 import 'package:fitai/core/theme/app_text_styles.dart';
+import 'package:fitai/shared/widgets/adaptive_scroll_column.dart';
 import 'package:fitai/shared/widgets/outlined_app_button.dart';
 import 'package:fitai/shared/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
@@ -13,12 +14,15 @@ class WelcomeScreen extends StatelessWidget {
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Column(
+            child: AdaptiveScrollColumn(
               children: [
                 const Spacer(),
-                Text(
-                  'WeekFit',
-                  style: AppTextStyles.displayLarge.copyWith(fontSize: 40),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'WeekFit',
+                    style: AppTextStyles.displayLarge,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(

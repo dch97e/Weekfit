@@ -59,8 +59,16 @@ class ActiveSessionScreen extends ConsumerWidget {
             .completeSession(sessionId);
       } on Failure catch (failure) {
         if (!context.mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(failure.message)),
+        final messenger = ScaffoldMessenger.of(context);
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(failure.message),
+            duration: const Duration(seconds: 8),
+            action: SnackBarAction(
+              label: 'Cerrar',
+              onPressed: messenger.hideCurrentSnackBar,
+            ),
+          ),
         );
         return;
       }
@@ -89,11 +97,18 @@ class ActiveSessionScreen extends ConsumerWidget {
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(4),
-          child: LinearProgressIndicator(
-            value: progress,
-            minHeight: 4,
-            backgroundColor: AppColors.surfaceVariant,
-            valueColor: const AlwaysStoppedAnimation<Color>(AppColors.sparkInk),
+          child: Semantics(
+            label: 'Progreso de la sesión',
+            value: '$completed de $total ejercicios completados',
+            child: ExcludeSemantics(
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 4,
+                backgroundColor: AppColors.surfaceVariant,
+                valueColor:
+                    const AlwaysStoppedAnimation<Color>(AppColors.sparkInk),
+              ),
+            ),
           ),
         ),
       ),

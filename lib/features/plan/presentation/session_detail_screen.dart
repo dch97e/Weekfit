@@ -55,7 +55,10 @@ class _Body extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(session.nombre, style: AppTextStyles.headlineMedium),
+            Semantics(
+              header: true,
+              child: Text(session.nombre, style: AppTextStyles.headlineMedium),
+            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -71,7 +74,10 @@ class _Body extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            Text('Ejercicios', style: AppTextStyles.titleLarge),
+            Semantics(
+              header: true,
+              child: Text('Ejercicios', style: AppTextStyles.titleLarge),
+            ),
             const SizedBox(height: 12),
             Expanded(
               child: ListView.separated(

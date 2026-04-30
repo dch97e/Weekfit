@@ -2,6 +2,8 @@ import 'package:fitai/core/router/routes.dart';
 import 'package:fitai/core/theme/app_colors.dart';
 import 'package:fitai/core/theme/app_text_styles.dart';
 import 'package:fitai/features/auth/presentation/providers/auth_provider.dart';
+import 'package:fitai/shared/widgets/adaptive_scroll_column.dart';
+import 'package:fitai/shared/widgets/app_text_field.dart';
 import 'package:fitai/shared/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -15,6 +17,9 @@ class RegisterScreen extends HookConsumerWidget {
     final emailCtrl = useTextEditingController();
     final passwordCtrl = useTextEditingController();
     final confirmCtrl = useTextEditingController();
+    final emailFocus = useFocusNode();
+    final passwordFocus = useFocusNode();
+    final confirmFocus = useFocusNode();
     final isLoading = useState(false);
     final emailError = useState<String?>(null);
     final passwordError = useState<String?>(null);
@@ -25,14 +30,17 @@ class RegisterScreen extends HookConsumerWidget {
 
       if (!emailCtrl.text.contains('@')) {
         emailError.value = 'Email inválido';
+        emailFocus.requestFocus();
         return;
       }
       if (passwordCtrl.text.length < 8) {
         passwordError.value = 'Mínimo 8 caracteres';
+        passwordFocus.requestFocus();
         return;
       }
       if (passwordCtrl.text != confirmCtrl.text) {
         passwordError.value = 'Las contraseñas no coinciden';
+        confirmFocus.requestFocus();
         return;
       }
 
@@ -50,84 +58,68 @@ class RegisterScreen extends HookConsumerWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('Crear cuenta', style: AppTextStyles.headlineMedium),
-              const SizedBox(height: 8),
-              Text(
-                'Empieza tu plan personalizado',
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
+          child: AutofillGroup(
+            child: AdaptiveScrollColumn(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Crear cuenta',
+                    style: AppTextStyles.headlineMedium,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 32),
-              _Field(
-                label: 'Email',
-                controller: emailCtrl,
-                keyboardType: TextInputType.emailAddress,
-                error: emailError.value,
-              ),
-              const SizedBox(height: 16),
-              _Field(
-                label: 'Contraseña',
-                controller: passwordCtrl,
-                obscure: true,
-                error: passwordError.value,
-              ),
-              const SizedBox(height: 16),
-              _Field(
-                label: 'Confirmar contraseña',
-                controller: confirmCtrl,
-                obscure: true,
-              ),
-              const Spacer(),
-              PrimaryButton(
-                label: 'Continuar',
-                isLoading: isLoading.value,
-                onPressed: onSubmit,
-              ),
-            ],
+                const SizedBox(height: 8),
+                Text(
+                  'Empieza tu plan personalizado',
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                AppTextField(
+                  label: 'Email',
+                  controller: emailCtrl,
+                  focusNode: emailFocus,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.email],
+                  error: emailError.value,
+                  onSubmitted: (_) => passwordFocus.requestFocus(),
+                ),
+                const SizedBox(height: 16),
+                AppTextField(
+                  label: 'Contraseña',
+                  controller: passwordCtrl,
+                  focusNode: passwordFocus,
+                  obscureText: true,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.newPassword],
+                  helper: 'Mínimo 8 caracteres',
+                  error: passwordError.value,
+                  onSubmitted: (_) => confirmFocus.requestFocus(),
+                ),
+                const SizedBox(height: 16),
+                AppTextField(
+                  label: 'Confirmar contraseña',
+                  controller: confirmCtrl,
+                  focusNode: confirmFocus,
+                  obscureText: true,
+                  textInputAction: TextInputAction.done,
+                  autofillHints: const [AutofillHints.newPassword],
+                  onSubmitted: (_) => onSubmit(),
+                ),
+                const Spacer(),
+                PrimaryButton(
+                  label: 'Continuar',
+                  isLoading: isLoading.value,
+                  onPressed: onSubmit,
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
-}
-
-class _Field extends StatelessWidget {
-  const _Field({
-    required this.label,
-    required this.controller,
-    this.obscure = false,
-    this.keyboardType,
-    this.error,
-  });
-
-  final String label;
-  final TextEditingController controller;
-  final bool obscure;
-  final TextInputType? keyboardType;
-  final String? error;
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: AppTextStyles.labelLarge),
-          const SizedBox(height: 6),
-          TextField(
-            controller: controller,
-            obscureText: obscure,
-            keyboardType: keyboardType,
-          ),
-          if (error != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              error!,
-              style: AppTextStyles.labelSmall.copyWith(color: AppColors.error),
-            ),
-          ],
-        ],
-      );
 }

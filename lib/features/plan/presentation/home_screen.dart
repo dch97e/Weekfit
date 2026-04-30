@@ -85,7 +85,10 @@ class _PlanContent extends StatelessWidget {
               total: plan.total,
             ),
             const SizedBox(height: 24),
-            Text('Tus sesiones', style: AppTextStyles.titleLarge),
+            Semantics(
+              header: true,
+              child: Text('Tus sesiones', style: AppTextStyles.titleLarge),
+            ),
             const SizedBox(height: 12),
             Expanded(
               child: ListView.separated(

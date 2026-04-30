@@ -10,73 +10,91 @@ class ExerciseRow extends StatelessWidget {
   final Exercise exercise;
   final VoidCallback? onTap;
 
+  String _semanticLabel() {
+    final base = '${exercise.nombre}. ${exercise.descripcion} '
+        '${exercise.series} series de ${exercise.repeticiones} repeticiones. '
+        'Descanso ${exercise.descansoSegundos} segundos.';
+    if (onTap == null && exercise.completado) {
+      return '$base Completado.';
+    }
+    return base;
+  }
+
   @override
   Widget build(BuildContext context) {
     final completado = exercise.completado;
     final background = completado ? AppColors.sparkMuted : AppColors.surface;
+    final isInteractive = onTap != null;
 
-    return Material(
-      color: background,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
+    return Semantics(
+      label: _semanticLabel(),
+      button: isInteractive,
+      toggled: isInteractive ? completado : null,
+      excludeSemantics: true,
+      child: Material(
+        color: background,
         borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: completado ? null : Border.all(color: AppColors.border),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: const BoxDecoration(
-                  color: AppColors.surfaceVariant,
-                  shape: BoxShape.circle,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border:
+                  completado ? null : Border.all(color: AppColors.borderStrong),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: const BoxDecoration(
+                    color: AppColors.surfaceVariant,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    completado ? LucideIcons.checkCircle2 : LucideIcons.dumbbell,
+                    size: 20,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
-                child: Icon(
-                  completado ? LucideIcons.checkCircle2 : LucideIcons.dumbbell,
-                  size: 20,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      exercise.nombre,
-                      style: AppTextStyles.bodyLarge.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      exercise.descripcion,
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        _Chip(
-                          label:
-                              '${exercise.series} × ${exercise.repeticiones}',
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        exercise.nombre,
+                        style: AppTextStyles.bodyLarge.copyWith(
+                          fontWeight: FontWeight.w600,
                         ),
-                        _Chip(label: '${exercise.descansoSegundos}s'),
-                      ],
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        exercise.descripcion,
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          _Chip(
+                            label:
+                                '${exercise.series} × ${exercise.repeticiones}',
+                          ),
+                          _Chip(label: '${exercise.descansoSegundos}s'),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -44,7 +44,11 @@
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('go_router 15.0.0 published:', d['published']\\)\")",
       "Bash(dart analyze *)",
       "Bash(flutter build *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(flutter test *)",
+      "Bash(find ~/.pub-cache/hosted/pub.dev/google_fonts-* -name \"google_fonts_base.dart\")"
     ]
   }
 }

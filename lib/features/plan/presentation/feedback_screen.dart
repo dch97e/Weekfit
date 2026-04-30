@@ -4,6 +4,8 @@ import 'package:fitai/core/theme/app_text_styles.dart';
 import 'package:fitai/features/plan/domain/entities/session_feedback.dart';
 import 'package:fitai/features/plan/presentation/providers/plan_provider.dart';
 import 'package:fitai/features/plan/presentation/widgets/feedback_chip.dart';
+import 'package:fitai/shared/widgets/adaptive_scroll_column.dart';
+import 'package:fitai/shared/widgets/app_text_field.dart';
 import 'package:fitai/shared/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -20,17 +22,7 @@ class FeedbackScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = useState<Valoracion?>(null);
     final commentCtrl = useTextEditingController();
-    final commentLength = useState(0);
     final isSaving = useState(false);
-
-    useEffect(
-      () {
-        void listener() => commentLength.value = commentCtrl.text.length;
-        commentCtrl.addListener(listener);
-        return () => commentCtrl.removeListener(listener);
-      },
-      [commentCtrl],
-    );
 
     Future<void> onSubmit() async {
       final valoracion = selected.value;
@@ -52,22 +44,35 @@ class FeedbackScreen extends HookConsumerWidget {
 
     return PopScope(
       canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Termina la valoración para continuar.'),
+          ),
+        );
+      },
       child: Scaffold(
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Column(
+            child: AdaptiveScrollColumn(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 24),
-                const Center(
-                  child: Text('🎉', style: TextStyle(fontSize: 56)),
+                const ExcludeSemantics(
+                  child: Center(
+                    child: Text('🎉', style: TextStyle(fontSize: 56)),
+                  ),
                 ),
                 const SizedBox(height: 16),
-                Text(
-                  '¡Sesión completada!',
-                  style: AppTextStyles.displayLarge,
-                  textAlign: TextAlign.center,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    '¡Sesión completada!',
+                    style: AppTextStyles.displayLarge,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -87,13 +92,14 @@ class FeedbackScreen extends HookConsumerWidget {
                   const SizedBox(height: 12),
                 ],
                 const SizedBox(height: 12),
-                TextField(
+                AppTextField(
+                  label: 'Comentario (opcional)',
+                  hint: 'Cuéntanos cómo te ha ido',
                   controller: commentCtrl,
                   maxLength: _maxComment,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    hintText: 'Añade un comentario (opcional)',
-                  ),
+                  minLines: 3,
+                  textInputAction: TextInputAction.newline,
                 ),
                 const Spacer(),
                 PrimaryButton(

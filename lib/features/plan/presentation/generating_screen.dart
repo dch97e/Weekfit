@@ -14,7 +14,7 @@ class GeneratingScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     useEffect(
       () {
-        final timer = Timer(const Duration(seconds: 2), () {
+        final timer = Timer(const Duration(seconds: 5), () {
           if (context.mounted) const HomeRoute().go(context);
         });
         return timer.cancel;
@@ -27,21 +27,32 @@ class GeneratingScreen extends HookConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const CircularProgressIndicator(color: AppColors.sparkInk),
-                const SizedBox(height: 32),
-                Text('Creando tu plan…', style: AppTextStyles.headlineMedium),
-                const SizedBox(height: 12),
-                Text(
-                  'Estamos diseñando una semana ajustada a tus objetivos.',
-                  style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                  textAlign: TextAlign.center,
+            child: Semantics(
+              liveRegion: true,
+              container: true,
+              label: 'Creando tu plan. Estamos diseñando una semana '
+                  'ajustada a tus objetivos.',
+              child: ExcludeSemantics(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const CircularProgressIndicator(color: AppColors.sparkInk),
+                    const SizedBox(height: 32),
+                    Text(
+                      'Creando tu plan…',
+                      style: AppTextStyles.headlineMedium,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Estamos diseñando una semana ajustada a tus objetivos.',
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
