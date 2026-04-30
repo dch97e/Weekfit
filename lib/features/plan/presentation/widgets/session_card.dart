@@ -21,8 +21,9 @@ class SessionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final completada = session.estado == SessionEstado.completada;
-    final background = completada ? AppColors.sparkMuted : AppColors.surface;
+    final background = completada ? colors.sparkMuted : colors.surface;
 
     return Semantics(
       label: _semanticLabel(),
@@ -40,9 +41,7 @@ class SessionCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: completada
-                  ? null
-                  : Border.all(color: AppColors.border),
+              border: completada ? null : Border.all(color: colors.border),
             ),
             child: Row(
               children: [
@@ -52,28 +51,32 @@ class SessionCard extends StatelessWidget {
                     children: [
                       Text(
                         session.diaNombre,
-                        style: AppTextStyles.labelSmall,
+                        style: AppTextStyles.labelSmall(colors),
                       ),
                       const SizedBox(height: 4),
-                      Text(session.nombre, style: AppTextStyles.titleLarge),
+                      Text(
+                        session.nombre,
+                        style: AppTextStyles.titleLarge(colors),
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         '${session.duracionEstimadaMin} min · '
                         '${session.exercises.length} ejercicios',
-                        style: AppTextStyles.bodyMedium.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
+                        style: AppTextStyles.bodyMedium(colors)
+                            .copyWith(color: colors.textSecondary),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 12),
                 Icon(
-                  completada ? LucideIcons.checkCircle2 : LucideIcons.chevronRight,
+                  completada
+                      ? LucideIcons.checkCircle2
+                      : LucideIcons.chevronRight,
                   size: 24,
                   color: completada
-                      ? AppColors.textPrimary
-                      : AppColors.textSecondary,
+                      ? colors.textPrimary
+                      : colors.textSecondary,
                 ),
               ],
             ),

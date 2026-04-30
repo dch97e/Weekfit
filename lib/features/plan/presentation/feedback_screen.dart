@@ -42,6 +42,8 @@ class FeedbackScreen extends HookConsumerWidget {
       if (context.mounted) const HomeRoute().go(context);
     }
 
+    final colors = AppColors.of(context);
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -70,16 +72,15 @@ class FeedbackScreen extends HookConsumerWidget {
                   header: true,
                   child: Text(
                     '¡Sesión completada!',
-                    style: AppTextStyles.displayLarge,
+                    style: AppTextStyles.displayLarge(colors),
                     textAlign: TextAlign.center,
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   '¿Cómo te ha ido?',
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.bodyLarge(colors)
+                      .copyWith(color: colors.textSecondary),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 32),

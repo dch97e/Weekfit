@@ -15,6 +15,7 @@ class WeeklyProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final progress = total == 0 ? 0.0 : completadas / total;
     return Semantics(
       label: 'Progreso semanal',
@@ -28,12 +29,14 @@ class WeeklyProgressBar extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Progreso semanal', style: AppTextStyles.labelLarge),
+                Text(
+                  'Progreso semanal',
+                  style: AppTextStyles.labelLarge(colors),
+                ),
                 Text(
                   '$completadas / $total',
-                  style: AppTextStyles.labelLarge.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.labelLarge(colors)
+                      .copyWith(color: colors.textSecondary),
                 ),
               ],
             ),
@@ -48,9 +51,9 @@ class WeeklyProgressBar extends StatelessWidget {
                 builder: (context, value, _) => LinearProgressIndicator(
                   value: value,
                   minHeight: 8,
-                  backgroundColor: AppColors.surfaceVariant,
+                  backgroundColor: colors.surfaceVariant,
                   valueColor:
-                      const AlwaysStoppedAnimation<Color>(AppColors.sparkInk),
+                      AlwaysStoppedAnimation<Color>(colors.sparkInk),
                 ),
               ),
             ),

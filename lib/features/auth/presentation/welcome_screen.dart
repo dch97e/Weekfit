@@ -10,41 +10,43 @@ class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: AdaptiveScrollColumn(
-              children: [
-                const Spacer(),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    'WeekFit',
-                    style: AppTextStyles.displayLarge,
-                  ),
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: AdaptiveScrollColumn(
+            children: [
+              const Spacer(),
+              Semantics(
+                header: true,
+                child: Text(
+                  'WeekFit',
+                  style: AppTextStyles.displayLarge(colors),
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  'Tu plan de entrenamiento, generado para ti.',
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const Spacer(),
-                PrimaryButton(
-                  label: 'Crear cuenta',
-                  onPressed: () => const RegisterRoute().push<void>(context),
-                ),
-                const SizedBox(height: 12),
-                OutlinedAppButton(
-                  label: 'Iniciar sesión',
-                  onPressed: () => const LoginRoute().push<void>(context),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Tu plan de entrenamiento, generado para ti.',
+                style: AppTextStyles.bodyLarge(colors)
+                    .copyWith(color: colors.textSecondary),
+                textAlign: TextAlign.center,
+              ),
+              const Spacer(),
+              PrimaryButton(
+                label: 'Crear cuenta',
+                onPressed: () => const RegisterRoute().push<void>(context),
+              ),
+              const SizedBox(height: 12),
+              OutlinedAppButton(
+                label: 'Iniciar sesión',
+                onPressed: () => const LoginRoute().push<void>(context),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }

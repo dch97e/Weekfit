@@ -46,6 +46,8 @@ class LoginScreen extends HookConsumerWidget {
       if (context.mounted) const HomeRoute().go(context);
     }
 
+    final colors = AppColors.of(context);
+
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
@@ -59,15 +61,14 @@ class LoginScreen extends HookConsumerWidget {
                   header: true,
                   child: Text(
                     'Iniciar sesión',
-                    style: AppTextStyles.headlineMedium,
+                    style: AppTextStyles.headlineMedium(colors),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Bienvenido de vuelta',
-                  style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.bodyMedium(colors)
+                      .copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: 32),
                 AppTextField(

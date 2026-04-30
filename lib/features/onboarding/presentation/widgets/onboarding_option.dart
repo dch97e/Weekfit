@@ -17,50 +17,53 @@ class OnboardingOption extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        label: label,
-        button: true,
-        selected: selected,
-        inMutuallyExclusiveGroup: true,
-        excludeSemantics: true,
-        child: AnimatedContainer(
-          duration: context.animatedDuration(const Duration(milliseconds: 200)),
-          curve: Curves.easeInOut,
-          decoration: BoxDecoration(
-            color: selected ? AppColors.sparkMuted : AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: selected ? AppColors.sparkInk : AppColors.borderStrong,
-              width: selected ? 2 : 1,
-            ),
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Semantics(
+      label: label,
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      excludeSemantics: true,
+      child: AnimatedContainer(
+        duration: context.animatedDuration(const Duration(milliseconds: 200)),
+        curve: Curves.easeInOut,
+        decoration: BoxDecoration(
+          color: selected ? colors.sparkMuted : colors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected ? colors.sparkInk : colors.borderStrong,
+            width: selected ? 2 : 1,
           ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(label, style: AppTextStyles.bodyLarge),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 56),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 16,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(label, style: AppTextStyles.bodyLarge(colors)),
+                  ),
+                  if (selected)
+                    Icon(
+                      LucideIcons.check,
+                      size: 20,
+                      color: colors.sparkInk,
                     ),
-                    if (selected)
-                      const Icon(
-                        LucideIcons.check,
-                        size: 20,
-                        color: AppColors.sparkInk,
-                      ),
-                  ],
-                ),
+                ],
               ),
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 }

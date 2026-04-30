@@ -18,18 +18,19 @@ class SessionDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final planAsync = ref.watch(activePlanProvider);
+    final colors = AppColors.of(context);
 
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
         child: planAsync.when(
-          loading: () => const Center(
-            child: CircularProgressIndicator(color: AppColors.sparkInk),
+          loading: () => Center(
+            child: CircularProgressIndicator(color: colors.sparkInk),
           ),
           error: (error, _) => Center(
             child: Text(
               error is Failure ? error.message : 'Error inesperado',
-              style: AppTextStyles.bodyLarge,
+              style: AppTextStyles.bodyLarge(colors),
             ),
           ),
           data: (plan) {
@@ -50,52 +51,58 @@ class _Body extends StatelessWidget {
   final Session session;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(session.nombre, style: AppTextStyles.headlineMedium),
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              session.nombre,
+              style: AppTextStyles.headlineMedium(colors),
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                _InfoChip(
-                  icon: LucideIcons.calendar,
-                  label: session.diaNombre,
-                ),
-                const SizedBox(width: 8),
-                _InfoChip(
-                  icon: LucideIcons.clock,
-                  label: '${session.duracionEstimadaMin} min',
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Semantics(
-              header: true,
-              child: Text('Ejercicios', style: AppTextStyles.titleLarge),
-            ),
-            const SizedBox(height: 12),
-            Expanded(
-              child: ListView.separated(
-                itemCount: session.exercises.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 8),
-                itemBuilder: (context, i) =>
-                    ExerciseRow(exercise: session.exercises[i]),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _InfoChip(
+                icon: LucideIcons.calendar,
+                label: session.diaNombre,
               ),
+              const SizedBox(width: 8),
+              _InfoChip(
+                icon: LucideIcons.clock,
+                label: '${session.duracionEstimadaMin} min',
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Semantics(
+            header: true,
+            child: Text('Ejercicios', style: AppTextStyles.titleLarge(colors)),
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: ListView.separated(
+              itemCount: session.exercises.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 8),
+              itemBuilder: (context, i) =>
+                  ExerciseRow(exercise: session.exercises[i]),
             ),
-            const SizedBox(height: 12),
-            PrimaryButton(
-              label: 'Empezar sesión',
-              onPressed: () =>
-                  ActiveSessionRoute(sessionId: session.id).push<void>(context),
-            ),
-          ],
-        ),
-      );
+          ),
+          const SizedBox(height: 12),
+          PrimaryButton(
+            label: 'Empezar sesión',
+            onPressed: () =>
+                ActiveSessionRoute(sessionId: session.id).push<void>(context),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _InfoChip extends StatelessWidget {
@@ -104,19 +111,22 @@ class _InfoChip extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceVariant,
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: AppColors.textSecondary),
-            const SizedBox(width: 6),
-            Text(label, style: AppTextStyles.labelLarge),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: colors.textSecondary),
+          const SizedBox(width: 6),
+          Text(label, style: AppTextStyles.labelLarge(colors)),
+        ],
+      ),
+    );
+  }
 }

@@ -22,8 +22,9 @@ class ExerciseRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final completado = exercise.completado;
-    final background = completado ? AppColors.sparkMuted : AppColors.surface;
+    final background = completado ? colors.sparkMuted : colors.surface;
     final isInteractive = onTap != null;
 
     return Semantics(
@@ -41,8 +42,9 @@ class ExerciseRow extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border:
-                  completado ? null : Border.all(color: AppColors.borderStrong),
+              border: completado
+                  ? null
+                  : Border.all(color: colors.borderStrong),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,14 +52,16 @@ class ExerciseRow extends StatelessWidget {
                 Container(
                   width: 44,
                   height: 44,
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceVariant,
+                  decoration: BoxDecoration(
+                    color: colors.surfaceVariant,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    completado ? LucideIcons.checkCircle2 : LucideIcons.dumbbell,
+                    completado
+                        ? LucideIcons.checkCircle2
+                        : LucideIcons.dumbbell,
                     size: 20,
-                    color: AppColors.textPrimary,
+                    color: colors.textPrimary,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -67,16 +71,14 @@ class ExerciseRow extends StatelessWidget {
                     children: [
                       Text(
                         exercise.nombre,
-                        style: AppTextStyles.bodyLarge.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: AppTextStyles.bodyLarge(colors)
+                            .copyWith(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         exercise.descripcion,
-                        style: AppTextStyles.bodyMedium.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
+                        style: AppTextStyles.bodyMedium(colors)
+                            .copyWith(color: colors.textSecondary),
                       ),
                       const SizedBox(height: 8),
                       Wrap(
@@ -108,17 +110,19 @@ class _Chip extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceVariant,
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.labelSmall.copyWith(
-            color: AppColors.textPrimary,
-          ),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.labelSmall(colors)
+            .copyWith(color: colors.textPrimary),
+      ),
+    );
+  }
 }

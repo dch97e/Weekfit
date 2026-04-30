@@ -22,12 +22,13 @@ bool _isGoogleFontsAssetMiss(Object error) {
 Widget accessibilityHarness(
   Widget child, {
   List<Override> overrides = const [],
+  Brightness brightness = Brightness.light,
 }) =>
     ProviderScope(
       overrides: overrides,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: buildTheme(),
+        theme: buildTheme(brightness),
         home: child,
         locale: const Locale('es'),
         supportedLocales: const [Locale('es'), Locale('en')],

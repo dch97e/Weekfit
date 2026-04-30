@@ -42,10 +42,11 @@ class _Dot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final size = isCurrent ? 12.0 : 8.0;
     final color = isCurrent || isCompleted
-        ? AppColors.sparkInk
-        : AppColors.border;
+        ? colors.sparkInk
+        : colors.border;
 
     return AnimatedContainer(
       duration: context.animatedDuration(const Duration(milliseconds: 200)),

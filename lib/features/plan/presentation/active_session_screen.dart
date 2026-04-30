@@ -76,11 +76,13 @@ class ActiveSessionScreen extends ConsumerWidget {
       FeedbackRoute(sessionId: sessionId).go(context);
     }
 
+    final colors = AppColors.of(context);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
           session?.nombre ?? 'Sesión',
-          style: AppTextStyles.titleLarge,
+          style: AppTextStyles.titleLarge(colors),
         ),
         actions: [
           Padding(
@@ -88,9 +90,8 @@ class ActiveSessionScreen extends ConsumerWidget {
             child: Center(
               child: Text(
                 '$completed / $total',
-                style: AppTextStyles.labelLarge.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+                style: AppTextStyles.labelLarge(colors)
+                    .copyWith(color: colors.textSecondary),
               ),
             ),
           ),
@@ -104,9 +105,8 @@ class ActiveSessionScreen extends ConsumerWidget {
               child: LinearProgressIndicator(
                 value: progress,
                 minHeight: 4,
-                backgroundColor: AppColors.surfaceVariant,
-                valueColor:
-                    const AlwaysStoppedAnimation<Color>(AppColors.sparkInk),
+                backgroundColor: colors.surfaceVariant,
+                valueColor: AlwaysStoppedAnimation<Color>(colors.sparkInk),
               ),
             ),
           ),

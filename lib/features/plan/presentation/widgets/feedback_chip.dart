@@ -19,10 +19,11 @@ class FeedbackChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final selectedColor = switch (valoracion) {
-      Valoracion.muyFacil => AppColors.feedbackEasy,
-      Valoracion.justo => AppColors.sparkMuted,
-      Valoracion.muyDificil => AppColors.feedbackHard,
+      Valoracion.muyFacil => colors.feedbackEasy,
+      Valoracion.justo => colors.sparkMuted,
+      Valoracion.muyDificil => colors.feedbackHard,
     };
     final emoji = switch (valoracion) {
       Valoracion.muyFacil => '😌',
@@ -46,10 +47,10 @@ class FeedbackChip extends StatelessWidget {
         curve: Curves.easeInOut,
         height: 72,
         decoration: BoxDecoration(
-          color: selected ? selectedColor : AppColors.surface,
+          color: selected ? selectedColor : colors.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: selected ? AppColors.sparkInk : AppColors.borderStrong,
+            color: selected ? colors.sparkInk : colors.borderStrong,
             width: selected ? 2 : 1,
           ),
         ),
@@ -65,13 +66,13 @@ class FeedbackChip extends StatelessWidget {
                   Text(emoji, style: const TextStyle(fontSize: 28)),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(label, style: AppTextStyles.bodyLarge),
+                    child: Text(label, style: AppTextStyles.bodyLarge(colors)),
                   ),
                   if (selected)
-                    const Icon(
+                    Icon(
                       LucideIcons.check,
                       size: 20,
-                      color: AppColors.sparkInk,
+                      color: colors.sparkInk,
                     ),
                 ],
               ),

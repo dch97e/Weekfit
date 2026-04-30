@@ -113,31 +113,33 @@ class _StepLayout extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(title, style: AppTextStyles.headlineMedium),
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(title, style: AppTextStyles.headlineMedium(colors)),
+          ),
+          if (subtitle != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              subtitle!,
+              style: AppTextStyles.bodyMedium(colors)
+                  .copyWith(color: colors.textSecondary),
             ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                subtitle!,
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
-            const SizedBox(height: 24),
-            for (final child in children) ...[
-              child,
-              const SizedBox(height: 12),
-            ],
           ],
-        ),
-      );
+          const SizedBox(height: 24),
+          for (final child in children) ...[
+            child,
+            const SizedBox(height: 12),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 class _NivelStep extends ConsumerWidget {

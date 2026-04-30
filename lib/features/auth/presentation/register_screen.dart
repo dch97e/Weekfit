@@ -53,6 +53,8 @@ class RegisterScreen extends HookConsumerWidget {
       if (context.mounted) const OnboardingRoute().go(context);
     }
 
+    final colors = AppColors.of(context);
+
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
@@ -66,15 +68,14 @@ class RegisterScreen extends HookConsumerWidget {
                   header: true,
                   child: Text(
                     'Crear cuenta',
-                    style: AppTextStyles.headlineMedium,
+                    style: AppTextStyles.headlineMedium(colors),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Empieza tu plan personalizado',
-                  style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.bodyMedium(colors)
+                      .copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: 32),
                 AppTextField(

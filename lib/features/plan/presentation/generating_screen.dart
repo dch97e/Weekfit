@@ -22,6 +22,8 @@ class GeneratingScreen extends HookConsumerWidget {
       const [],
     );
 
+    final colors = AppColors.of(context);
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -36,18 +38,17 @@ class GeneratingScreen extends HookConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const CircularProgressIndicator(color: AppColors.sparkInk),
+                    CircularProgressIndicator(color: colors.sparkInk),
                     const SizedBox(height: 32),
                     Text(
                       'Creando tu plan…',
-                      style: AppTextStyles.headlineMedium,
+                      style: AppTextStyles.headlineMedium(colors),
                     ),
                     const SizedBox(height: 12),
                     Text(
                       'Estamos diseñando una semana ajustada a tus objetivos.',
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                      style: AppTextStyles.bodyMedium(colors)
+                          .copyWith(color: colors.textSecondary),
                       textAlign: TextAlign.center,
                     ),
                   ],
